@@ -1,0 +1,67 @@
+"use client";
+
+import { Loader2, Mic, PhoneOff } from "lucide-react";
+import { useLanguage } from "@/i18n/LanguageContext";
+import { useHurryVoz } from "@/voz/HurryVozProvider";
+import { HurryVozOrbe } from "@/components/HurryVozOrbe";
+
+const HurryVozCard = () => {
+  const { t } = useLanguage();
+  const { status, falando, erro, iniciar, encerrar } = useHurryVoz();
+  const conectado = status === "connected";
+  const conectando = status === "connecting";
+
+  const texto = conectando
+    ? t("voz.conectando")
+    : conectado
+      ? falando
+        ? t("voz.falando")
+        : t("voz.ouvindo")
+      : "";
+
+  return (
+    <div
+      data-hurry-voz-card
+      className="glass-card relative flex w-full max-w-md flex-col items-center gap-5 p-6 text-center md:p-8"
+    >
+      <span className="font-mono text-[11px] uppercase tracking-[.08em] text-[hsl(260_80%_82%)]">
+        {"// "}
+        {t("voz.etiqueta")}
+      </span>
+      <div>
+        <h2 className="font-display text-2xl font-bold tracking-tight">{t("voz.titulo")}</h2>
+        <p className="mt-2 text-sm text-muted-foreground">{t("voz.subtitulo")}</p>
+      </div>
+
+      <HurryVozOrbe ativo={conectado} falando={falando} />
+
+      {conectado ? (
+        <button type="button" onClick={encerrar} className="btn btn-secondary btn-lg">
+          <PhoneOff className="h-4 w-4" aria-hidden="true" />
+          {t("voz.encerrar")}
+        </button>
+      ) : (
+        <button type="button" onClick={iniciar} disabled={conectando} className="btn btn-primary btn-lg">
+          {conectando ? (
+            <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+          ) : (
+            <Mic className="h-4 w-4" aria-hidden="true" />
+          )}
+          {conectando ? t("voz.conectando") : t("voz.falar")}
+        </button>
+      )}
+
+      <p aria-live="polite" className="min-h-5 text-sm font-medium text-foreground/90">
+        {texto}
+      </p>
+      {erro && (
+        <p role="alert" className="text-sm text-destructive">
+          {erro}
+        </p>
+      )}
+      <p className="text-xs text-muted-foreground">{t("voz.nota")}</p>
+    </div>
+  );
+};
+
+export default HurryVozCard;

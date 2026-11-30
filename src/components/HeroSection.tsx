@@ -2,10 +2,8 @@
 
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import devicesHeroImg from "@/assets/devices-hero.png";
+import HurryVozCard from "@/components/HurryVozCard";
 import { useLanguage } from "@/i18n/LanguageContext";
-
-const devicesHero = devicesHeroImg.src;
 
 const HeroSection = () => {
   const { t, language } = useLanguage();
@@ -79,7 +77,9 @@ const HeroSection = () => {
             aria-hidden="true"
             className="absolute inset-[10%] rounded-full bg-[radial-gradient(circle,hsl(var(--primary)/.22),transparent_65%)] blur-2xl"
           />
-          <img src={devicesHero} alt={t("hero.devicesAlt")} className="relative h-auto max-w-full" />
+          <div className="relative flex w-full justify-center">
+            <HurryVozCard />
+          </div>
         </div>
       </div>
     </section>
