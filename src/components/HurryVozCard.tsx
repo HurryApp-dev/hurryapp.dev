@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { Loader2, Mic, PhoneOff } from "lucide-react";
 import { useLanguage } from "@/i18n/LanguageContext";
 import { useHurryVoz } from "@/voz/HurryVozProvider";
@@ -7,7 +8,7 @@ import { HurryVozOrbe } from "@/components/HurryVozOrbe";
 
 const HurryVozCard = () => {
   const { t } = useLanguage();
-  const { status, falando, erro, iniciar, encerrar } = useHurryVoz();
+  const { status, falando, erro, esgotado, iniciar, encerrar } = useHurryVoz();
   const conectado = status === "connected";
   const conectando = status === "connecting";
 
@@ -35,7 +36,14 @@ const HurryVozCard = () => {
 
       <HurryVozOrbe ativo={conectado} falando={falando} />
 
-      {conectado ? (
+      {esgotado && !conectado ? (
+        <div className="flex flex-col items-center gap-3">
+          <p className="text-sm text-foreground/90">{t("voz.esgotado")}</p>
+          <Link href="/contato" className="btn btn-primary btn-lg">
+            {t("voz.esgotadoCta")}
+          </Link>
+        </div>
+      ) : conectado ? (
         <button type="button" onClick={encerrar} className="btn btn-secondary btn-lg">
           <PhoneOff className="h-4 w-4" aria-hidden="true" />
           {t("voz.encerrar")}
@@ -54,7 +62,7 @@ const HurryVozCard = () => {
       <p aria-live="polite" className="min-h-5 text-sm font-medium text-foreground/90">
         {texto}
       </p>
-      {erro && (
+      {erro && !esgotado && (
         <p role="alert" className="text-sm text-destructive">
           {erro}
         </p>

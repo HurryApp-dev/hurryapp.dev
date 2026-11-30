@@ -31,6 +31,8 @@ type VozContexto = {
   status: VozStatus;
   falando: boolean;
   erro: string | null;
+  // A agente bateu o limite diário de conversas (painel do ElevenLabs).
+  esgotado: boolean;
   iniciar: () => Promise<void>;
   encerrar: () => void;
   ultimaFala: string;
@@ -56,6 +58,10 @@ const SECOES: Record<string, { rota: string; ancora?: string }> = {
   inicio: { rota: "/" },
 };
 
+const CHAVE_ESGOTADO = "hurry-voz-esgotado";
+const hoje = () => new Date().toISOString().slice(0, 10);
+const ehLimiteDiario = (texto?: string) => /daily limit/i.test(texto ?? "");
+
 // Espera o elemento existir (a rota pode ter acabado de trocar) e rola até ele.
 function rolarAte(id: string) {
   let tentativas = 0;
@@ -76,6 +82,7 @@ function Interno({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const { t } = useLanguage();
   const [erro, setErro] = useState<string | null>(null);
+  const [esgotado, setEsgotado] = useState(false);
   const [pedindo, setPedindo] = useState(false);
   const [ultimaFala, setUltimaFala] = useState("");
   const [rascunhoReuniao, setRascunho] = useState<RascunhoReuniao | null>(null);
@@ -94,6 +101,29 @@ function Interno({ children }: { children: ReactNode }) {
   });
 
   const { startSession, endSession, status: statusSdk, isSpeaking } = useConversation();
+
+  // Lembra no navegador que o limite de hoje acabou (só conveniência; sem storage segue funcionando).
+  useEffect(() => {
+    let lembrado = false;
+    try {
+      lembrado = window.localStorage.getItem(CHAVE_ESGOTADO) === hoje();
+    } catch {
+      /* sem storage */
+    }
+    if (!lembrado) return;
+    const id = window.setTimeout(() => setEsgotado(true), 0);
+    return () => window.clearTimeout(id);
+  }, []);
+
+  const marcarEsgotado = useCallback(() => {
+    setEsgotado(true);
+    setErro(null);
+    try {
+      window.localStorage.setItem(CHAVE_ESGOTADO, hoje());
+    } catch {
+      /* sem storage */
+    }
+  }, []);
 
   const limparTimer = () => {
     if (timer.current !== null) {
@@ -168,8 +198,13 @@ function Interno({ children }: { children: ReactNode }) {
         limparTimer();
         timer.current = window.setTimeout(() => endSession(), LIMITE_MS);
       },
-      onDisconnect: (d: { reason?: string }) => {
+      onDisconnect: (d: { reason?: string; message?: string; closeReason?: string }) => {
         limparTimer();
+        if (ehLimiteDiario(d?.message) || ehLimiteDiario(d?.closeReason)) {
+          conectadoEm.current = null;
+          marcarEsgotado();
+          return;
+        }
         const desde = conectadoEm.current;
         const caiuLogo = desde === null || Date.now() - desde < 5000;
         if (d?.reason === "error" || (caiuLogo && !encerradoPelaPessoa.current)) {
@@ -177,15 +212,19 @@ function Interno({ children }: { children: ReactNode }) {
         }
         conectadoEm.current = null;
       },
-      onError: () => {
+      onError: (msg?: unknown) => {
         limparTimer();
+        if (ehLimiteDiario(String(msg ?? ""))) {
+          marcarEsgotado();
+          return;
+        }
         setErro(tRef.current("voz.erroConectar"));
       },
       onMessage: (m: { source?: string; message?: string }) => {
         if (m?.source === "ai" && m.message) setUltimaFala(m.message);
       },
     });
-  }, [startSession, endSession, clientTools]);
+  }, [startSession, endSession, clientTools, marcarEsgotado]);
 
   // Encerra ao desmontar ou fechar a aba.
   useEffect(() => {
@@ -213,13 +252,14 @@ function Interno({ children }: { children: ReactNode }) {
       status,
       falando: status === "connected" && isSpeaking,
       erro,
+      esgotado,
       iniciar,
       encerrar,
       ultimaFala,
       rascunhoReuniao,
       limparRascunho: () => setRascunho(null),
     }),
-    [status, isSpeaking, erro, iniciar, encerrar, ultimaFala, rascunhoReuniao],
+    [status, isSpeaking, erro, esgotado, iniciar, encerrar, ultimaFala, rascunhoReuniao],
   );
 
   return <Ctx.Provider value={valor}>{children}</Ctx.Provider>;

@@ -49,6 +49,12 @@ export const translations = {
     en: "Uses your microphone. Conversations last up to 3 minutes.",
     de: "Nutzt das Mikrofon. Gespräche dauern bis zu 3 Minuten.",
   },
+  "voz.esgotado": {
+    pt: "A Hurry já conversou bastante por hoje. Volte amanhã para testar ou fale direto com a equipe.",
+    en: "Hurry has talked a lot today. Come back tomorrow to try it, or talk to our team.",
+    de: "Hurry hat heute schon viel gesprochen. Kommen Sie morgen wieder oder sprechen Sie direkt mit unserem Team.",
+  },
+  "voz.esgotadoCta": { pt: "Falar com a equipe", en: "Talk to the team", de: "Mit dem Team sprechen" },
   "voz.erroConectar": {
     pt: "Não foi possível conectar agora. Tente de novo em instantes.",
     en: "Could not connect right now. Please try again in a moment.",
