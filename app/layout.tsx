@@ -26,11 +26,11 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 const SITE = "https://www.hurryapp.dev";
-const TITULO = "HurryApp — Apps e sistemas No-code e IA";
+const TITULO = "HurryApp — Automação com IA para a sua empresa";
 const DESCRICAO =
-  "Desenvolvemos apps e sistemas sob medida com No-code e IA: integrações, pagamentos, automações em N8N e WhatsApp — até 5x mais rápido.";
+  "A gente automatiza a rotina da sua empresa com IA: relatórios que chegam sozinhos, cobrança e atendimento no WhatsApp, atendentes de voz e soluções sob medida. Converse agora com a nossa IA no site.";
 const DESCRICAO_SOCIAL =
-  "Apps e sistemas sob medida com No-code e IA: integrações de pagamento, automações em N8N e WhatsApp, entrega até 5x mais rápida.";
+  "Converse agora, por voz, com a nossa IA. A gente automatiza a rotina da sua empresa: relatórios, cobrança e atendimento no WhatsApp com IA.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
@@ -63,7 +63,7 @@ const jsonLd = {
       name: "HurryApp",
       url: `${SITE}/`,
       logo: `${SITE}/favicon.png`,
-      description: "Desenvolvimento de apps e sistemas sob medida com tecnologias No-code e IA.",
+      description: "Automação de rotinas de empresas com IA: relatórios, cobrança e atendimento no WhatsApp, atendentes de voz e soluções sob medida.",
     },
     {
       "@type": "WebSite",
@@ -75,7 +75,7 @@ const jsonLd = {
     },
     {
       "@type": "Service",
-      name: "Desenvolvimento de apps e sistemas No-code e IA",
+      name: "Automação com IA e soluções sob medida",
       serviceType: "Desenvolvimento de software No-code e IA",
       provider: { "@id": `${SITE}/#organization` },
       areaServed: "BR",
