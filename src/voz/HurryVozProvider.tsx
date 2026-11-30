@@ -160,7 +160,8 @@ function Interno({ children }: { children: ReactNode }) {
     conectadoEm.current = null;
     startSession({
       agentId: AGENT_ID,
-      connectionType: "webrtc",
+      // WebRTC (LiveKit) chega sem Origin e a lista de permitidos recusa; websocket manda o Origin do site.
+      connectionType: "websocket",
       clientTools,
       onConnect: () => {
         conectadoEm.current = Date.now();
