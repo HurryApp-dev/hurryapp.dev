@@ -1,16 +1,42 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Send, Loader2 } from "lucide-react";
 import { useLanguage } from "@/i18n/LanguageContext";
 import { enviarContato } from "@/lib/enviarContato";
 import { useToast } from "@/hooks/use-toast";
+import { useHurryVoz } from "@/voz/HurryVozProvider";
 
 const MeetingSection = () => {
   const [form, setForm] = useState({ name: "", email: "", whatsapp: "", message: "" });
   const [sending, setSending] = useState(false);
   const { t } = useLanguage();
   const { toast } = useToast();
+  const { rascunhoReuniao, limparRascunho } = useHurryVoz();
+  const [destaque, setDestaque] = useState(false);
+
+  // A agente de voz preenche os campos; a pessoa confere e envia.
+  // Ajuste de estado durante a renderização (padrão do React para reagir a uma mudança de valor).
+  const [rascunhoVisto, setRascunhoVisto] = useState(rascunhoReuniao);
+  if (rascunhoReuniao !== rascunhoVisto) {
+    setRascunhoVisto(rascunhoReuniao);
+    if (rascunhoReuniao) {
+      setForm((f) => ({
+        name: rascunhoReuniao.nome?.trim() || f.name,
+        email: rascunhoReuniao.email?.trim() || f.email,
+        whatsapp: rascunhoReuniao.whatsapp?.trim() || f.whatsapp,
+        message: rascunhoReuniao.necessidade?.trim() || f.message,
+      }));
+      setDestaque(true);
+    }
+  }
+
+  useEffect(() => {
+    if (!rascunhoReuniao) return;
+    limparRascunho();
+    const timer = window.setTimeout(() => setDestaque(false), 2000);
+    return () => window.clearTimeout(timer);
+  }, [rascunhoReuniao, limparRascunho]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -42,7 +68,7 @@ const MeetingSection = () => {
         <h2 className="text-3xl md:text-4xl font-bold font-display mb-4">{t("meeting.title")}</h2>
         <p className="text-muted-foreground mb-10">{t("meeting.subtitle")}</p>
 
-        <form onSubmit={handleSubmit} className="glass-card space-y-4 p-6 text-left md:p-8">
+        <form onSubmit={handleSubmit} className={`glass-card space-y-4 p-6 text-left transition-shadow md:p-8 ${destaque ? "ring-2 ring-primary" : ""}`}>
           {/* Honeypot: o atributo hidden (e não a classe) evita que o space-y-4 empurre o campo seguinte. */}
           <div hidden aria-hidden="true">
             <input type="text" name="website" tabIndex={-1} autoComplete="off" />

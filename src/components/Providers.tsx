@@ -4,6 +4,8 @@ import { createContext, useContext, type ReactNode } from "react";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { LanguageProvider } from "@/i18n/LanguageContext";
+import { HurryVozProvider } from "@/voz/HurryVozProvider";
+import HurryVozMini from "@/components/HurryVozMini";
 
 // O layout (servidor) diz se há post visível; a Navbar só mostra "Blog" se houver.
 const TemBlogContext = createContext(false);
@@ -13,8 +15,11 @@ const Providers = ({ children, temBlog = false }: { children: ReactNode; temBlog
   <TemBlogContext.Provider value={temBlog}>
     <LanguageProvider>
       <TooltipProvider>
-        <Toaster />
-        {children}
+        <HurryVozProvider>
+          <Toaster />
+          {children}
+          <HurryVozMini />
+        </HurryVozProvider>
       </TooltipProvider>
     </LanguageProvider>
   </TemBlogContext.Provider>

@@ -31,6 +31,34 @@ export const translations = {
   "hero.cta": { pt: "Fale com a gente", en: "Talk to us", de: "Sprechen Sie mit uns" },
   "hero.secondaryCta": { pt: "Ver portfólio", en: "See portfolio", de: "Portfolio ansehen" },
   "hero.rating": { pt: "Nota 5/5 nas avaliações dos nossos clientes", en: "Rated 5/5 by our clients", de: "Von unseren Kunden mit 5/5 bewertet" },
+  "voz.etiqueta": { pt: "Demonstração ao vivo", en: "Live demo", de: "Live-Demo" },
+  "voz.titulo": { pt: "Converse com a nossa IA", en: "Talk to our AI", de: "Sprechen Sie mit unserer KI" },
+  "voz.subtitulo": {
+    pt: "Fale com a Hurry por voz, agora. É o tipo de atendimento que a gente monta para a sua empresa.",
+    en: "Talk to Hurry by voice, right now. This is the kind of support we build for your company.",
+    de: "Sprechen Sie jetzt per Stimme mit Hurry. So einen Service bauen wir für Ihr Unternehmen.",
+  },
+  "voz.falar": { pt: "Falar com a Hurry", en: "Talk to Hurry", de: "Mit Hurry sprechen" },
+  "voz.conectando": { pt: "Conectando…", en: "Connecting…", de: "Verbinde…" },
+  "voz.encerrar": { pt: "Encerrar conversa", en: "End conversation", de: "Gespräch beenden" },
+  "voz.encerrarCurto": { pt: "Encerrar", en: "End", de: "Beenden" },
+  "voz.ouvindo": { pt: "Ouvindo…", en: "Listening…", de: "Hört zu…" },
+  "voz.falando": { pt: "Hurry está falando…", en: "Hurry is speaking…", de: "Hurry spricht…" },
+  "voz.nota": {
+    pt: "Usa o microfone. Conversa de até 3 minutos.",
+    en: "Uses your microphone. Conversations last up to 3 minutes.",
+    de: "Nutzt das Mikrofon. Gespräche dauern bis zu 3 Minuten.",
+  },
+  "voz.erroConectar": {
+    pt: "Não foi possível conectar agora. Tente de novo em instantes.",
+    en: "Could not connect right now. Please try again in a moment.",
+    de: "Verbindung derzeit nicht möglich. Bitte versuchen Sie es gleich noch einmal.",
+  },
+  "voz.erroMic": {
+    pt: "Não conseguimos acessar o microfone. Libere a permissão no navegador e tente de novo.",
+    en: "We could not access your microphone. Allow it in your browser and try again.",
+    de: "Kein Zugriff auf das Mikrofon. Erlauben Sie es im Browser und versuchen Sie es erneut.",
+  },
   "hero.devicesAlt": { pt: "Telas de apps em vários dispositivos", en: "App screens on multiple devices", de: "App-Bildschirme auf mehreren Geräten" },
 
   // Rótulos de seção (Design System v2)
