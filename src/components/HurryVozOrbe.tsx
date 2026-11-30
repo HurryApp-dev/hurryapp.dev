@@ -1,7 +1,14 @@
 "use client";
 
-// Orbe animado: pulsa forte quando a Hurry fala, suave quando ouve.
-// prefers-reduced-motion: sem pulso (motion-safe).
+// Orbe da Hurry (v2): esfera de vidro com luz liquida e anel de 72 tracos.
+// Estados: parado (respira), ouvindo (anel oscila de leve), falando (anel alto e rapido).
+// Os estilos e keyframes (prefixo hurry-orbe-) ficam em src/index.css;
+// prefers-reduced-motion para tudo la.
+const TRACOS = Array.from({ length: 72 }, (_, k) => ({
+  a: k * 5,
+  d: -(Math.abs(Math.sin(k * 0.7)) * 0.9),
+}));
+
 export function HurryVozOrbe({
   ativo,
   falando,
@@ -11,20 +18,31 @@ export function HurryVozOrbe({
   falando: boolean;
   tamanho?: string;
 }) {
-  const anim = !ativo ? "" : falando ? "motion-safe:animate-pulse" : "motion-safe:animate-[pulse_3s_ease-in-out_infinite]";
+  const estado = !ativo ? "parado" : falando ? "falando" : "ouvindo";
   return (
-    <div aria-hidden="true" className={`relative shrink-0 ${tamanho}`}>
-      <div
-        className={`absolute inset-0 rounded-full bg-gradient-to-br from-primary to-accent blur-xl transition-opacity duration-500 ${
-          falando ? "opacity-70" : ativo ? "opacity-40" : "opacity-25"
-        } ${anim}`}
-      />
-      <div
-        className={`absolute inset-[12%] rounded-full bg-gradient-to-br from-primary to-accent shadow-glow transition-transform duration-300 ${
-          falando ? "scale-110" : "scale-100"
-        } ${anim}`}
-      />
-      <div className="absolute inset-[34%] rounded-full bg-white/25 blur-md" />
+    <div aria-hidden="true" data-estado={estado} className={`hurry-orbe relative shrink-0 ${tamanho}`}>
+      <div className="hurry-orbe-aura" />
+      <div className="hurry-orbe-anel">
+        {TRACOS.map((t) => (
+          <div
+            key={t.a}
+            className="hurry-orbe-giro"
+            style={{ "--a": `${t.a}deg` } as React.CSSProperties}
+          >
+            <i
+              className="hurry-orbe-traco"
+              style={{ "--d": `${t.d.toFixed(2)}s` } as React.CSSProperties}
+            />
+          </div>
+        ))}
+      </div>
+      <div className="hurry-orbe-esfera">
+        <b className="hurry-orbe-mancha hurry-orbe-m1" />
+        <b className="hurry-orbe-mancha hurry-orbe-m2" />
+        <b className="hurry-orbe-mancha hurry-orbe-m3" />
+        <b className="hurry-orbe-mancha hurry-orbe-m4" />
+      </div>
+      <div className="hurry-orbe-vidro" />
     </div>
   );
 }
