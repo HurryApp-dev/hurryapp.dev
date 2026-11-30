@@ -80,6 +80,10 @@ function Interno({ children }: { children: ReactNode }) {
   const [ultimaFala, setUltimaFala] = useState("");
   const [rascunhoReuniao, setRascunho] = useState<RascunhoReuniao | null>(null);
   const timer = useRef<number | null>(null);
+  // Quando conectou e se quem encerrou foi a pessoa: queda logo após conectar
+  // (ex.: domínio recusado pelo ElevenLabs) vira erro visível, não silêncio.
+  const conectadoEm = useRef<number | null>(null);
+  const encerradoPelaPessoa = useRef(false);
 
   // Referências para as ferramentas sempre verem a rota e o idioma atuais.
   const pathRef = useRef(pathname);
@@ -135,6 +139,7 @@ function Interno({ children }: { children: ReactNode }) {
   );
 
   const encerrar = useCallback(() => {
+    encerradoPelaPessoa.current = true;
     limparTimer();
     endSession();
   }, [endSession]);
@@ -151,15 +156,26 @@ function Interno({ children }: { children: ReactNode }) {
       return;
     }
     setPedindo(false);
+    encerradoPelaPessoa.current = false;
+    conectadoEm.current = null;
     startSession({
       agentId: AGENT_ID,
       connectionType: "webrtc",
       clientTools,
       onConnect: () => {
+        conectadoEm.current = Date.now();
         limparTimer();
         timer.current = window.setTimeout(() => endSession(), LIMITE_MS);
       },
-      onDisconnect: () => limparTimer(),
+      onDisconnect: (d: { reason?: string }) => {
+        limparTimer();
+        const desde = conectadoEm.current;
+        const caiuLogo = desde === null || Date.now() - desde < 5000;
+        if (d?.reason === "error" || (caiuLogo && !encerradoPelaPessoa.current)) {
+          setErro(tRef.current("voz.erroConectar"));
+        }
+        conectadoEm.current = null;
+      },
       onError: () => {
         limparTimer();
         setErro(tRef.current("voz.erroConectar"));
