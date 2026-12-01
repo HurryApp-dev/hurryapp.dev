@@ -10,7 +10,7 @@ import { HurryVozOrbe } from "@/components/HurryVozOrbe";
 // Botão flutuante: aparece com a conversa ativa quando o cartão não está na tela.
 const HurryVozMini = () => {
   const { t } = useLanguage();
-  const { status, falando, encerrar } = useHurryVoz();
+  const { status, falando, encerrar, segundosRestantes } = useHurryVoz();
   const pathname = usePathname();
   const [cartaoVisivel, setCartaoVisivel] = useState(false);
 
@@ -42,6 +42,9 @@ const HurryVozMini = () => {
       <HurryVozOrbe ativo falando={falando} tamanho="h-8 w-8" />
       <PhoneOff className="h-4 w-4" aria-hidden="true" />
       {t("voz.encerrarCurto")}
+      {segundosRestantes !== null && (
+        <span className="font-mono text-xs text-brand-yellow">{segundosRestantes}s</span>
+      )}
     </button>
   );
 };
