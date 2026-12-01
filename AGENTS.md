@@ -16,9 +16,9 @@ dia: o PR #9 (design + Next 16.4.3 → 16.4.6) entrou às 07:41 e, às 07:45, o
 www/hurryapp.dev **e o atendeai.hurryapp.dev** davam erro 1033 (os dois túneis
 estão no hp19). O #10 desfez o #9; depois o design voltou **sem** a atualização
 do Next. **Causa medida em 30/11 (sessão `pc`, no hp19):** não foi o Next. O
-hp19 estava desligado desde 03:59 (o journal para ali, sem falta de memória nem
-panic) e só voltou às 10:06; a 16.4.6 nunca foi buildada lá. O hp19 travou
-sozinho de novo em 28/11 16:27 e em 17/11. Builds do site usam pico de ~2,2 GB
+hp19 ficou sem energia (queda de luz, confirmada pelo Samuel) das 03:59 às 10:06
+de 28/11, e a 16.4.6 nunca chegou a ser buildada lá. O hp19 também caiu em
+28/11 16:27 e em 17/11. Builds do site usam pico de ~2,2 GB
 de 7,8 GB. O Next foi para 16.4.6 em 30/11 junto com o conserto do microfone da
 Hurry no Android.
 
