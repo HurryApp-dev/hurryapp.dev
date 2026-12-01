@@ -15,10 +15,12 @@ Em 28/11/2026 a Erica publicou o **Design System v2.0** no site. Histórico do
 dia: o PR #9 (design + Next 16.4.3 → 16.4.6) entrou às 07:41 e, às 07:45, o
 www/hurryapp.dev **e o atendeai.hurryapp.dev** davam erro 1033 (os dois túneis
 estão no hp19). O #10 desfez o #9; depois o design voltou **sem** a atualização
-do Next (continua 16.4.3). A causa da queda não foi confirmada — olhe no hp19
-se faltou memória durante o deploy (`journalctl -k | grep -i "out of memory"`)
-e o log do deploy automático. A atualização do Next (correção de segurança)
-fica pendente até isso ser entendido.
+do Next. **Causa medida em 30/11 (sessão `pc`, no hp19):** não foi o Next. O
+hp19 estava desligado desde 03:59 (o journal para ali, sem falta de memória nem
+panic) e só voltou às 10:06; a 16.4.6 nunca foi buildada lá. O hp19 travou
+sozinho de novo em 28/11 16:27 e em 17/11. Builds do site usam pico de ~2,2 GB
+de 7,8 GB. O Next foi para 16.4.6 em 30/11 junto com o conserto do microfone da
+Hurry no Android.
 
 O que mudou no site:
 
