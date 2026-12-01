@@ -50,13 +50,13 @@ const HurryVozCard = () => {
           {t("voz.encerrar")}
         </button>
       ) : (
-        <button type="button" onClick={iniciar} disabled={conectando} className="btn btn-primary btn-lg">
+        <button type="button" onClick={iniciar} disabled={conectando} className="btn btn-voz btn-lg">
           {conectando ? (
-            <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+            <Loader2 className="h-4 w-4 animate-spin text-[hsl(320_90%_80%)]" aria-hidden="true" />
           ) : (
-            <Mic className="h-4 w-4" aria-hidden="true" />
+            <Mic className="h-4 w-4 text-[hsl(320_90%_80%)]" aria-hidden="true" />
           )}
-          {conectando ? t("voz.conectando") : t("voz.falar")}
+          <span className="btn-voz-texto">{conectando ? t("voz.conectando") : t("voz.falar")}</span>
         </button>
       )}
 
