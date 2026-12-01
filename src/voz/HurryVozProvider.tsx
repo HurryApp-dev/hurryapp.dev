@@ -254,7 +254,7 @@ function Interno({ children }: { children: ReactNode }) {
         pedidoRef.current = pedido;
         setPedidoDado(pedido);
         // Enquanto a pessoa lê e digita, o microfone fica mudo (barulho do teclado não vira fala).
-        sdkRef.current.setMuted(true);
+        if (sdkRef.current.status === "connected") sdkRef.current.setMuted(true);
         return (
           "O dado apareceu escrito na tela para a pessoa conferir ou digitar. " +
           "Diga no máximo uma frase curta pedindo para ela conferir e espere em silêncio: " +
@@ -276,6 +276,15 @@ function Interno({ children }: { children: ReactNode }) {
     }),
     [irPara, router],
   );
+
+  // Só no `npm run dev`: abre a janela de conferência sem a agente, para testar.
+  // Ex.: http://localhost:3000/?testar-dado=email&valor=fulano@exmplo.com
+  useEffect(() => {
+    if (process.env.NODE_ENV === "production") return;
+    const p = new URLSearchParams(window.location.search);
+    const campo = p.get("testar-dado");
+    if (campo) clientTools.confirmar_dado({ campo, valor: p.get("valor") ?? "" });
+  }, [clientTools]);
 
   const encerrar = useCallback(() => {
     encerradoPelaPessoa.current = true;
