@@ -77,6 +77,29 @@ function rolarAte(id: string) {
   }, 100);
 }
 
+// Android (S25, Chrome 158): ~1 s após conectar, o AudioContext do microfone do SDK recebe "error"
+// e fica suspended; o SDK não retoma e nenhum user_audio_chunk sai. Retomar resolve (testado em 30/11/2026).
+function instalarRetomadaDoAudioNoAndroid() {
+  if (typeof window === "undefined" || !/Android/i.test(navigator.userAgent)) return;
+  const w = window as unknown as { AudioContext: typeof AudioContext; __hurryRetomada?: boolean };
+  if (w.__hurryRetomada) return;
+  const Original = w.AudioContext;
+  function ComRetomada(opts?: AudioContextOptions) {
+    const ctx = new Original(opts);
+    let tentativas = 0;
+    ctx.addEventListener("error", () => {
+      if (tentativas++ >= 3) return;
+      window.setTimeout(() => {
+        if (ctx.state === "suspended") ctx.resume().catch(() => {});
+      }, 300);
+    });
+    return ctx;
+  }
+  ComRetomada.prototype = Original.prototype;
+  w.AudioContext = ComRetomada as unknown as typeof AudioContext;
+  w.__hurryRetomada = true;
+}
+
 function Interno({ children }: { children: ReactNode }) {
   const router = useRouter();
   const pathname = usePathname();
@@ -188,6 +211,7 @@ function Interno({ children }: { children: ReactNode }) {
     setPedindo(false);
     encerradoPelaPessoa.current = false;
     conectadoEm.current = null;
+    instalarRetomadaDoAudioNoAndroid();
     startSession({
       agentId: AGENT_ID,
       // WebRTC (LiveKit) chega sem Origin e a lista de permitidos recusa; websocket manda o Origin do site.
