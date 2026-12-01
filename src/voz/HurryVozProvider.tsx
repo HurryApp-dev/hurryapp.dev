@@ -62,6 +62,36 @@ const CHAVE_ESGOTADO = "hurry-voz-esgotado";
 const hoje = () => new Date().toISOString().slice(0, 10);
 const ehLimiteDiario = (texto?: string) => /daily limit/i.test(texto ?? "");
 
+// Android (S25, Chrome, 30/11/2026): o SDK abre o áudio a 16 kHz e o aparelho recusa ("The AudioContext
+// encountered an error from the audio device"); a Hurry fala, mas o microfone fica mudo. No Android, abrimos
+// o áudio na taxa nativa e o SDK converte (o mesmo caminho que ele já usa no Firefox). Também marcamos
+// quando um AudioContext dá erro, para o vigia da conversa reconectar uma vez.
+let audioFalhouEm = 0;
+function vigiarAudioContext() {
+  if (typeof window === "undefined" || !window.AudioContext) return;
+  const w = window as unknown as { __hurryAudioVigiado?: boolean };
+  if (w.__hurryAudioVigiado) return;
+  const android = /Android/i.test(navigator.userAgent);
+  const Original = window.AudioContext;
+  class Vigiado extends Original {
+    constructor(opcoes?: AudioContextOptions) {
+      super(android && opcoes ? { ...opcoes, sampleRate: undefined } : opcoes);
+      this.addEventListener("error", () => {
+        audioFalhouEm = Date.now();
+      });
+    }
+  }
+  window.AudioContext = Vigiado;
+  if (android && navigator.mediaDevices) {
+    const md = navigator.mediaDevices;
+    const original = md.getSupportedConstraints.bind(md);
+    md.getSupportedConstraints = () => ({ ...original(), sampleRate: false });
+  }
+  w.__hurryAudioVigiado = true;
+}
+// Sem som nenhum do microfone neste tempo depois de conectar: trata como microfone mudo.
+const MUDO_MS = 12000;
+
 // Espera o elemento existir (a rota pode ter acabado de trocar) e rola até ele.
 function rolarAte(id: string) {
   let tentativas = 0;
@@ -91,6 +121,11 @@ function Interno({ children }: { children: ReactNode }) {
   // (ex.: domínio recusado pelo ElevenLabs) vira erro visível, não silêncio.
   const conectadoEm = useRef<number | null>(null);
   const encerradoPelaPessoa = useRef(false);
+  // Vigia do microfone: reconecta uma vez se o áudio de entrada falhar.
+  const vigia = useRef<number | null>(null);
+  const jaReconectou = useRef(false);
+  const reconectando = useRef(false);
+  const conectarRef = useRef<(inicio: number) => void>(() => {});
 
   // Referências para as ferramentas sempre verem a rota e o idioma atuais.
   const pathRef = useRef(pathname);
@@ -100,7 +135,7 @@ function Interno({ children }: { children: ReactNode }) {
     tRef.current = t;
   });
 
-  const { startSession, endSession, status: statusSdk, isSpeaking } = useConversation();
+  const { startSession, endSession, status: statusSdk, isSpeaking, getInputVolume } = useConversation();
 
   // Lembra no navegador que o limite de hoje acabou (só conveniência; sem storage segue funcionando).
   useEffect(() => {
@@ -130,6 +165,43 @@ function Interno({ children }: { children: ReactNode }) {
       window.clearTimeout(timer.current);
       timer.current = null;
     }
+  };
+
+  const pararVigia = () => {
+    if (vigia.current !== null) {
+      window.clearInterval(vigia.current);
+      vigia.current = null;
+    }
+  };
+
+  const iniciarVigia = (inicio: number) => {
+    pararVigia();
+    let ouviuAlgo = false;
+    vigia.current = window.setInterval(() => {
+      let volume = 0;
+      try {
+        volume = getInputVolume();
+      } catch {
+        /* sem entrada ainda */
+      }
+      if (volume > 0) ouviuAlgo = true;
+      const passou = Date.now() - inicio;
+      const falhou = audioFalhouEm >= inicio || (!ouviuAlgo && passou > MUDO_MS);
+      if (!falhou) {
+        if (passou > MUDO_MS || (ouviuAlgo && passou > 3000)) pararVigia();
+        return;
+      }
+      pararVigia();
+      if (jaReconectou.current) return;
+      jaReconectou.current = true;
+      reconectando.current = true;
+      limparTimer();
+      endSession();
+      window.setTimeout(() => {
+        reconectando.current = false;
+        conectarRef.current(Date.now());
+      }, 800);
+    }, 500);
   };
 
   const irPara = useCallback(
@@ -170,6 +242,7 @@ function Interno({ children }: { children: ReactNode }) {
 
   const encerrar = useCallback(() => {
     encerradoPelaPessoa.current = true;
+    pararVigia();
     limparTimer();
     endSession();
   }, [endSession]);
@@ -186,45 +259,61 @@ function Interno({ children }: { children: ReactNode }) {
       return;
     }
     setPedindo(false);
-    encerradoPelaPessoa.current = false;
-    conectadoEm.current = null;
-    startSession({
-      agentId: AGENT_ID,
-      // WebRTC (LiveKit) chega sem Origin e a lista de permitidos recusa; websocket manda o Origin do site.
-      connectionType: "websocket",
-      clientTools,
-      onConnect: () => {
-        conectadoEm.current = Date.now();
-        limparTimer();
-        timer.current = window.setTimeout(() => endSession(), LIMITE_MS);
-      },
-      onDisconnect: (d: { reason?: string; message?: string; closeReason?: string }) => {
-        limparTimer();
-        if (ehLimiteDiario(d?.message) || ehLimiteDiario(d?.closeReason)) {
+    jaReconectou.current = false;
+    conectarRef.current(Date.now());
+  }, []);
+
+  // Abre a sessão; o vigia usa o mesmo caminho para reconectar.
+  useEffect(() => {
+    conectarRef.current = (inicio: number) => {
+      encerradoPelaPessoa.current = false;
+      conectadoEm.current = null;
+      vigiarAudioContext();
+      startSession({
+        agentId: AGENT_ID,
+        // WebRTC (LiveKit) chega sem Origin e a lista de permitidos recusa; websocket manda o Origin do site.
+        connectionType: "websocket",
+        clientTools,
+        onConnect: () => {
+          conectadoEm.current = Date.now();
+          limparTimer();
+          timer.current = window.setTimeout(() => endSession(), LIMITE_MS);
+          iniciarVigia(inicio);
+        },
+        onDisconnect: (d: { reason?: string; message?: string; closeReason?: string }) => {
+          limparTimer();
+          pararVigia();
+          if (reconectando.current) {
+            conectadoEm.current = null;
+            return;
+          }
+          if (ehLimiteDiario(d?.message) || ehLimiteDiario(d?.closeReason)) {
+            conectadoEm.current = null;
+            marcarEsgotado();
+            return;
+          }
+          const desde = conectadoEm.current;
+          const caiuLogo = desde === null || Date.now() - desde < 5000;
+          if (d?.reason === "error" || (caiuLogo && !encerradoPelaPessoa.current)) {
+            setErro(tRef.current("voz.erroConectar"));
+          }
           conectadoEm.current = null;
-          marcarEsgotado();
-          return;
-        }
-        const desde = conectadoEm.current;
-        const caiuLogo = desde === null || Date.now() - desde < 5000;
-        if (d?.reason === "error" || (caiuLogo && !encerradoPelaPessoa.current)) {
+        },
+        onError: (msg?: unknown) => {
+          limparTimer();
+          if (reconectando.current) return;
+          if (ehLimiteDiario(String(msg ?? ""))) {
+            marcarEsgotado();
+            return;
+          }
           setErro(tRef.current("voz.erroConectar"));
-        }
-        conectadoEm.current = null;
-      },
-      onError: (msg?: unknown) => {
-        limparTimer();
-        if (ehLimiteDiario(String(msg ?? ""))) {
-          marcarEsgotado();
-          return;
-        }
-        setErro(tRef.current("voz.erroConectar"));
-      },
-      onMessage: (m: { source?: string; message?: string }) => {
-        if (m?.source === "ai" && m.message) setUltimaFala(m.message);
-      },
-    });
-  }, [startSession, endSession, clientTools, marcarEsgotado]);
+        },
+        onMessage: (m: { source?: string; message?: string }) => {
+          if (m?.source === "ai" && m.message) setUltimaFala(m.message);
+        },
+      });
+    };
+  });
 
   // Encerra ao desmontar ou fechar a aba.
   useEffect(() => {
@@ -233,6 +322,7 @@ function Interno({ children }: { children: ReactNode }) {
     return () => {
       window.removeEventListener("pagehide", fechar);
       limparTimer();
+      pararVigia();
       endSession();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
