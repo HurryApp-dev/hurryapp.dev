@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Linkedin } from "lucide-react";
+import { Instagram, Linkedin } from "lucide-react";
 import { Tooltip, TooltipTrigger, TooltipContent } from "@/components/ui/tooltip";
 import hurryIconImg from "@/assets/hurryapp-icon.png";
 import hurryTextImg from "@/assets/hurryapp-text.png";
@@ -64,7 +64,23 @@ const Footer = () => {
 
           <div>
             <h4 className="mb-4 font-mono text-xs font-medium uppercase tracking-[.12em] text-foreground/70">Links Profissionais</h4>
-            <div className="flex items-center gap-3">
+            <div className="flex flex-wrap items-center gap-3">
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <a href="https://www.instagram.com/hurryapp.dev/" target="_blank" rel="noopener noreferrer" aria-label="Instagram da HurryApp" className="grid h-10 w-10 place-items-center rounded-full border border-brand-yellow/40 transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-yellow hover:shadow-glow active:scale-95">
+                    <Instagram size={16} className="text-brand-yellow" />
+                  </a>
+                </TooltipTrigger>
+                <TooltipContent>Instagram da HurryApp</TooltipContent>
+              </Tooltip>
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <a href="https://www.linkedin.com/company/hurryappdev/" target="_blank" rel="noopener noreferrer" aria-label="Linkedin da HurryApp" className="grid h-10 w-10 place-items-center rounded-full border border-brand-yellow/40 transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-yellow hover:shadow-glow active:scale-95">
+                    <Linkedin size={16} className="text-brand-yellow" />
+                  </a>
+                </TooltipTrigger>
+                <TooltipContent>Linkedin da HurryApp</TooltipContent>
+              </Tooltip>
               <Tooltip>
                 <TooltipTrigger asChild>
                   <a href="https://acheumdev.com.br/profissional/devsamuel" target="_blank" rel="noopener noreferrer" className="grid h-10 w-10 place-items-center overflow-hidden rounded-full border border-[hsl(222_30%_22%)] transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/50 hover:shadow-glow active:scale-95">
