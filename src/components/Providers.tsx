@@ -6,6 +6,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { LanguageProvider } from "@/i18n/LanguageContext";
 import { HurryVozProvider } from "@/voz/HurryVozProvider";
 import HurryVozMini from "@/components/HurryVozMini";
+import HurryVozDado from "@/components/HurryVozDado";
 
 // O layout (servidor) diz se há post visível; a Navbar só mostra "Blog" se houver.
 const TemBlogContext = createContext(false);
@@ -19,6 +20,7 @@ const Providers = ({ children, temBlog = false }: { children: ReactNode; temBlog
           <Toaster />
           {children}
           <HurryVozMini />
+          <HurryVozDado />
         </HurryVozProvider>
       </TooltipProvider>
     </LanguageProvider>
