@@ -8,6 +8,11 @@ const nextConfig: NextConfig = {
   pageExtensions: ["ts", "tsx", "md", "mdx"],
   // O endereço oficial é o www: quem chega pelo domínio sem www vai para a mesma página no www
   // (308, permanente; o caminho e a query vão junto).
+  // Ferramentas em HTML puro dentro de public/ (ex.: public/teleprompter/index.html) respondem
+  // no endereço sem "/index.html".
+  async rewrites() {
+    return [{ source: "/teleprompter", destination: "/teleprompter/index.html" }];
+  },
   async redirects() {
     return [
       {
