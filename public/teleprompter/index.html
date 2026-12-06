@@ -54,14 +54,40 @@ input[type=range]{width:100%;accent-color:var(--acc);height:44px}
 #spd{align-self:center;color:var(--mute);font-size:15px;min-width:92px;text-align:center;font-variant-numeric:tabular-nums}
 #count{position:absolute;inset:0;display:none;place-items:center;font-size:clamp(90px,30vw,220px);font-weight:700;color:var(--acc);background:rgba(0,0,0,.6)}
 #count.on{display:grid}
+.go2{width:100%;min-height:58px;margin-top:12px;border:2px solid var(--acc);border-radius:14px;background:transparent;color:var(--ink);font-size:19px;font-weight:700}
+.go2 i{display:inline-block;width:14px;height:14px;border-radius:50%;background:#ff2d2d;margin-right:10px;vertical-align:1px}
+#recErr{display:none;margin:12px 0 0;padding:12px 14px;border-radius:12px;background:#3a1610;border:1px solid #7a2a1a;font-size:15px}
+#recErr.on{display:block}
+#cam{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1);display:none}
+#shade{position:absolute;inset:0;background:rgba(0,0,0,.6);display:none;pointer-events:none}
+#stage.cam #cam,#stage.cam #shade{display:block}
+#stage.cam{background:#000}
+#stage.cam #txt{text-shadow:0 2px 6px #000,0 0 2px #000}
+#stage.cam #fadeTop{display:none}
+#recTag{position:absolute;top:max(12px,env(safe-area-inset-top));right:12px;display:none;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:rgba(0,0,0,.65);font-weight:700;font-variant-numeric:tabular-nums;pointer-events:none}
+#recTag::before{content:"";width:12px;height:12px;border-radius:50%;background:#ff2d2d;animation:blink 1s steps(2) infinite}
+#stage.recording #recTag{display:flex}
+@keyframes blink{50%{opacity:.2}}
+#bar .rec{background:#ff2d2d;border-color:#ff2d2d;color:#fff;font-weight:700;min-width:120px}
+#bRec,#stage.cam #bFull{display:none}
+#stage.cam #bRec{display:inline-block}
+#stage.cam:not(.recording) #bPlay,#stage.recording #bEdit,#stage.recording #bTop{display:none}
+#done{position:absolute;inset:0;display:none;flex-direction:column;gap:14px;padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom));background:#0e0e0f;z-index:2;overflow-y:auto}
+#done.on{display:flex}
+#done h2{margin:0;font-size:24px}
+#out{width:100%;max-height:55vh;background:#000;border-radius:12px}
+#done .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#done button,#done a{display:flex;align-items:center;justify-content:center;min-height:52px;padding:0 12px;border-radius:12px;border:1px solid #3a3a3e;background:#1c1c1f;color:var(--ink);font-size:16px;text-decoration:none;text-align:center}
+#done .main{grid-column:1/-1;background:var(--acc);border-color:var(--acc);color:#1a0b06;font-weight:700;font-size:18px}
 @media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}#bar .hide-s{display:none}}
+@media(prefers-reduced-motion:reduce){#recTag::before{animation:none}}
 @media(prefers-reduced-motion:reduce){#bar{transition:none}}
 </style>
 </head>
 <body>
 <main id="editor">
   <h1>Teleprompter</h1>
-  <p class="lead">Cole o roteiro, ajuste a velocidade e toque em Começar. O texto sobe sozinho; toque na tela para pausar.</p>
+  <p class="lead">Cole o roteiro, ajuste a velocidade e grave com a câmera do próprio celular. O texto sobe sozinho por cima da imagem; toque na tela para pausar.</p>
 
   <label class="t" for="src">Roteiro</label>
   <textarea id="src" spellcheck="false">Oi, tudo bem? Hoje eu quero te mostrar uma coisa rápida.
@@ -84,14 +110,18 @@ Quando terminar, é só parar a gravação no celular.</textarea>
     <label class="chk"><input id="countdown" type="checkbox" checked> Contagem de 3 s antes de começar</label>
   </div>
 
-  <button class="go" id="start">Começar</button>
+  <button class="go2" id="startRec"><i></i>Gravar vídeo com a câmera do celular</button>
+  <p id="recErr" role="alert"></p>
+  <button class="go" id="start" style="margin-top:12px">Só ler, sem gravar</button>
 
   <section class="tips">
     <h2>Como gravar</h2>
     <ul>
-      <li><strong>Com dois aparelhos (o jeito mais simples):</strong> abra esta página num notebook, tablet ou outro celular e ponha logo abaixo da câmera que vai gravar. Assim o olhar fica perto da lente.</li>
-      <li><strong>Com um celular Android só:</strong> abra a câmera e esta página em tela dividida (botão de apps recentes → ícone do app → "Abrir em tela dividida"), com a página em cima, perto da lente.</li>
-      <li>Linha de leitura em 20 a 30% deixa os olhos perto da câmera. Leia sempre o que está na seta.</li>
+      <li><strong>No celular:</strong> toque em "Gravar vídeo", permita câmera e microfone, apoie o celular em pé e toque no botão vermelho. A câmera da frente grava enquanto o texto sobe por cima da imagem.</li>
+      <li>Toque na tela para pausar o texto: a gravação continua, e a pausa se corta depois. Para terminar, toque em "Parar" e depois em "Salvar no celular".</li>
+      <li><strong>Salve antes de sair da página:</strong> o vídeo fica só no celular e some se a página fechar.</li>
+      <li>Linha de leitura em 15 a 25% deixa os olhos perto da câmera. Leia sempre o que está na seta.</li>
+      <li><strong>Com dois aparelhos:</strong> use "Só ler, sem gravar" num tablet ou notebook logo abaixo da câmera que grava.</li>
       <li>Se a tela apagar no meio, aumente o tempo de tela ligada nas configurações do aparelho.</li>
       <li>Teclado: espaço pausa e continua, setas ↑ ↓ mudam a velocidade, Esc volta para o roteiro.</li>
     </ul>
@@ -100,7 +130,10 @@ Quando terminar, é só parar a gravação no celular.</textarea>
 </main>
 
 <div id="stage" aria-label="Palco de leitura">
+  <video id="cam" playsinline muted autoplay></video>
+  <div id="shade"></div>
   <div id="scroller"><div id="txt"></div></div>
+  <div id="recTag">00:00</div>
   <div id="fadeTop"></div>
   <div id="guide"></div>
   <div id="count"></div>
@@ -111,7 +144,20 @@ Quando terminar, é só parar a gravação no celular.</textarea>
     <span id="spd"></span>
     <button id="bFast" aria-label="Mais rápido">+</button>
     <button id="bPlay" class="play">Continuar</button>
+    <button id="bRec" class="rec">● Gravar</button>
     <button id="bFull" class="hide-s">Tela cheia</button>
+  </div>
+  <div id="done">
+    <h2>Vídeo gravado</h2>
+    <video id="out" playsinline controls></video>
+    <div class="row">
+      <button id="dSave" class="main">Salvar no celular</button>
+      <a id="dDown" download>Baixar arquivo</a>
+      <button id="dAgain">Gravar de novo</button>
+      <button id="dBack">Voltar ao roteiro</button>
+    </div>
+    <p class="small" id="dInfo"></p>
+    <p class="small">No iPhone, em "Salvar no celular" escolha "Salvar vídeo" para ir para Fotos. No Android, escolha Fotos, Drive ou WhatsApp; "Baixar arquivo" põe o vídeo na pasta Downloads.</p>
   </div>
 </div>
 
@@ -120,8 +166,12 @@ Quando terminar, é só parar a gravação no celular.</textarea>
 const $ = id => document.getElementById(id);
 const src=$('src'), speed=$('speed'), size=$('size'), width=$('width'), pos=$('pos'), mirror=$('mirror'), countdown=$('countdown');
 const stage=$('stage'), scroller=$('scroller'), txt=$('txt'), guide=$('guide'), count=$('count'), bPlay=$('bPlay');
+const cam=$('cam'), out=$('out'), done=$('done'), bRec=$('bRec'), dSave=$('dSave'), dDown=$('dDown'), recTag=$('recTag');
 const KEY='teleprompter-v1';
 let running=false, last=0, acc=0, raf=0, hideT=0, wake=null, cdT=0;
+let mode='read', stream=null, rec=null, chunks=[], recStart=0, recT=0, outUrl='', outFile=null, discard=false, kept=true;
+const inFrame = (() => { try{ return window.self!==window.top; }catch(e){ return true; } })();
+const SITE = 'https://www.hurryapp.dev/teleprompter';
 
 const store = {
   load(){ try{ return JSON.parse(localStorage.getItem(KEY)||'null'); }catch(e){ return null; } },
@@ -148,7 +198,7 @@ function layout(){
   txt.textContent = src.value;
   txt.style.fontSize = size.value + 'px';
   txt.style.width = width.value + '%';
-  txt.classList.toggle('mir', mirror.checked);
+  txt.classList.toggle('mir', mirror.checked && mode!=='cam');
   const top = scroller.clientHeight * Number(pos.value)/100;
   guide.style.top = top + 'px';
   txt.style.paddingTop = top + 'px';
@@ -170,46 +220,138 @@ async function keepAwake(on){
   }catch(e){ wake=null; }
 }
 
-function play(first){
+function play(first, onGo){
   clearTimeout(cdT);
-  const go = () => { count.classList.remove('on'); running=true; last=0; acc=0; stage.classList.add('run'); bPlay.textContent='Pausar'; keepAwake(true); raf=requestAnimationFrame(tick); };
+  const go = () => { count.classList.remove('on'); if(onGo) onGo(); running=true; last=0; acc=0; stage.classList.add('run'); bPlay.textContent='Pausar'; keepAwake(true); raf=requestAnimationFrame(tick); };
   if(first && countdown.checked){
     let n=3; count.textContent=n; count.classList.add('on');
     const step = () => { n--; if(n<=0){ go(); } else { count.textContent=n; cdT=setTimeout(step,1000); } };
     cdT=setTimeout(step,1000);
   } else go();
 }
-function pause(){ clearTimeout(cdT); count.classList.remove('on'); running=false; cancelAnimationFrame(raf); stage.classList.remove('run','show'); bPlay.textContent='Continuar'; keepAwake(false); }
+function pause(){ clearTimeout(cdT); count.classList.remove('on'); running=false; cancelAnimationFrame(raf); stage.classList.remove('run','show'); bPlay.textContent='Continuar'; if(!rec) keepAwake(false); }
 const toggle = () => (running || count.classList.contains('on')) ? pause() : play();
 
-function open(){
+function open(autoPlay){
   store.save(); labels();
   stage.classList.add('on'); document.body.style.overflow='hidden';
-  layout(); scroller.scrollTop=0; play(true);
+  layout(); scroller.scrollTop=0;
+  if(autoPlay) play(true); else keepAwake(true);
 }
 function closeStage(){
-  pause(); stage.classList.remove('on'); document.body.style.overflow='';
+  if(rec){ discard=true; stopRec(); }
+  pause(); stage.classList.remove('on','cam'); done.classList.remove('on'); out.pause(); document.body.style.overflow='';
+  if(stream){ stream.getTracks().forEach(t=>t.stop()); stream=null; }
+  cam.srcObject=null; mode='read'; keepAwake(false);
   if(document.fullscreenElement){ document.exitFullscreen().catch(()=>{}); }
 }
+
+/* ---- gravação pela câmera do aparelho ---- */
+function recError(html){ const e=$('recErr'); e.innerHTML=html; e.classList.add('on'); e.scrollIntoView({block:'nearest'}); }
+const goSite = 'Abra <a href="'+SITE+'" target="_blank" rel="noopener" style="color:inherit;font-weight:700">www.hurryapp.dev/teleprompter</a> no Chrome (Android) ou no Safari (iPhone).';
+
+async function getCam(){
+  return navigator.mediaDevices.getUserMedia({
+    video:{facingMode:'user', width:{ideal:1920}, height:{ideal:1080}, frameRate:{ideal:30}},
+    audio:{echoCancellation:true, noiseSuppression:true}
+  });
+}
+async function openCam(){
+  $('recErr').classList.remove('on');
+  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder){
+    recError((inFrame ? 'Aqui dentro a câmera fica bloqueada. ' : 'Este navegador não grava vídeo. ') + goSite); return;
+  }
+  try{ stream = await getCam(); }
+  catch(err){
+    if(inFrame) recError('Aqui dentro a câmera fica bloqueada. ' + goSite);
+    else if(err.name==='NotAllowedError' || err.name==='SecurityError') recError('O celular não deixou usar a câmera ou o microfone. Toque no cadeado (ou no "aA") ao lado do endereço, permita <strong>Câmera</strong> e <strong>Microfone</strong> e toque de novo em Gravar.');
+    else if(err.name==='NotFoundError') recError('Não achei câmera ou microfone neste aparelho.');
+    else recError('A câmera não abriu ('+err.name+'). Feche outros apps que usam a câmera e tente de novo.');
+    return;
+  }
+  watchTracks();
+  cam.srcObject = stream; cam.play().catch(()=>{});
+  mode='cam'; stage.classList.add('cam'); open(false);
+}
+function watchTracks(){ stream.getTracks().forEach(t => t.addEventListener('ended', () => { if(rec) stopRec(); })); }
+
+function pickType(){
+  const c=['video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'];
+  return c.find(t => { try{ return MediaRecorder.isTypeSupported(t); }catch(e){ return false; } }) || '';
+}
+const mmss = ms => { const s=Math.floor(ms/1000); return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0'); };
+
+function beginRec(){
+  chunks=[]; const type=pickType();
+  try{ rec = new MediaRecorder(stream, type ? {mimeType:type, videoBitsPerSecond:6000000, audioBitsPerSecond:128000} : {}); }
+  catch(e){ rec = new MediaRecorder(stream); }
+  rec.ondataavailable = e => { if(e.data && e.data.size) chunks.push(e.data); };
+  rec.onstop = finishRec;
+  rec.start(1000);
+  recStart=Date.now(); recTag.textContent='00:00';
+  stage.classList.add('recording'); bRec.textContent='■ Parar';
+  clearInterval(recT); recT=setInterval(() => { recTag.textContent=mmss(Date.now()-recStart); }, 500);
+}
+async function recBtn(){
+  if(rec){ stopRec(); return; }
+  if(count.classList.contains('on')){ pause(); return; }
+  if(!stream || !stream.active){ try{ stream=await getCam(); watchTracks(); cam.srcObject=stream; }catch(e){ closeStage(); recError('A câmera fechou. Toque de novo em Gravar.'); return; } }
+  scroller.scrollTop=0; play(true, beginRec);
+}
+function stopRec(){
+  if(!rec) return;
+  clearInterval(recT); pause();
+  if(rec.state!=='inactive') rec.stop(); else finishRec();
+}
+function finishRec(){
+  const r=rec; if(!r) return; rec=null;
+  stage.classList.remove('recording'); bRec.textContent='● Gravar';
+  const dur = Date.now()-recStart;
+  if(discard){ discard=false; chunks=[]; return; }
+  const type = (r.mimeType || (chunks[0] && chunks[0].type) || 'video/webm');
+  const blob = new Blob(chunks, {type}); chunks=[];
+  const ext = type.includes('mp4') ? 'mp4' : 'webm';
+  const d=new Date(), p=n=>String(n).padStart(2,'0');
+  const name = 'video-'+d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+'-'+p(d.getHours())+p(d.getMinutes())+p(d.getSeconds())+'.'+ext;
+  if(outUrl) URL.revokeObjectURL(outUrl);
+  outUrl = URL.createObjectURL(blob);
+  outFile = new File([blob], name, {type:type.split(';')[0]});
+  out.src = outUrl; dDown.href = outUrl; dDown.download = name;
+  const canShare = !!(navigator.canShare && navigator.canShare({files:[outFile]}));
+  dSave.style.display = canShare ? '' : 'none';
+  dDown.classList.toggle('main', !canShare);
+  $('dInfo').textContent = mmss(dur) + ' · ' + (blob.size/1e6).toFixed(1).replace('.',',') + ' MB · ' + ext.toUpperCase();
+  kept=false; done.classList.add('on'); keepAwake(false);
+}
+dSave.addEventListener('click', () => {
+  if(!outFile) return;
+  navigator.share({files:[outFile], title:'Vídeo do teleprompter'}).then(() => { kept=true; }).catch(() => {});
+});
+dDown.addEventListener('click', () => { kept=true; });
+$('dAgain').addEventListener('click', () => { out.pause(); done.classList.remove('on'); scroller.scrollTop=0; keepAwake(true); });
+$('dBack').addEventListener('click', () => { closeStage(); });
+window.addEventListener('beforeunload', e => { if(rec || (outFile && !kept)){ e.preventDefault(); e.returnValue=''; } });
 function nudge(d){ speed.value = Math.min(20, Math.max(1, Number(speed.value)+d)); labels(); store.save(); showBar(); }
 function showBar(){ stage.classList.add('show'); clearTimeout(hideT); hideT=setTimeout(()=>stage.classList.remove('show'),2200); }
 
 [src,speed,size,width,pos,mirror,countdown].forEach(el => el.addEventListener('input', () => { labels(); store.save(); }));
-$('start').addEventListener('click', open);
+$('start').addEventListener('click', () => open(true));
+$('startRec').addEventListener('click', openCam);
+bRec.addEventListener('click', e => { e.stopPropagation(); recBtn(); });
 bPlay.addEventListener('click', e => { e.stopPropagation(); toggle(); });
 $('bEdit').addEventListener('click', e => { e.stopPropagation(); closeStage(); });
 $('bTop').addEventListener('click', e => { e.stopPropagation(); pause(); scroller.scrollTop=0; });
 $('bSlow').addEventListener('click', e => { e.stopPropagation(); nudge(-1); });
 $('bFast').addEventListener('click', e => { e.stopPropagation(); nudge(1); });
 $('bFull').addEventListener('click', e => { e.stopPropagation(); const r=document.documentElement; (document.fullscreenElement ? document.exitFullscreen() : (r.requestFullscreen ? r.requestFullscreen() : Promise.reject())).catch(()=>{}); });
-scroller.addEventListener('click', () => { if(running){ pause(); } else { play(); } });
+scroller.addEventListener('click', () => { if(mode==='cam' && !rec){ showBar(); return; } if(running){ pause(); } else { play(); } });
 stage.addEventListener('pointermove', () => { if(running) showBar(); });
 document.addEventListener('keydown', e => {
   if(!stage.classList.contains('on')) return;
   if(e.code==='Space'){ e.preventDefault(); toggle(); }
   else if(e.key==='ArrowUp'){ e.preventDefault(); nudge(1); }
   else if(e.key==='ArrowDown'){ e.preventDefault(); nudge(-1); }
-  else if(e.key==='Escape'){ closeStage(); }
+  else if(e.key==='Escape' && !rec){ closeStage(); }
 });
 const ro = new ResizeObserver(() => { if(stage.classList.contains('on')) layout(); });
 ro.observe(scroller);
