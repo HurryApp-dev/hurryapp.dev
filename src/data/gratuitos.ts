@@ -1,3 +1,6 @@
+import type { StaticImageData } from "next/image";
+import printTeleprompter from "@/assets/gratuitos-teleprompter.webp";
+
 type L = { pt: string; en: string; de: string };
 
 export type FerramentaIcone = "teleprompter";
@@ -11,6 +14,8 @@ export interface Ferramenta {
   descricao: L;
   destaques: L[];
   botao: L;
+  /** Print da ferramenta no celular, mostrado ao lado do texto. */
+  imagem?: { src: StaticImageData; alt: L };
 }
 
 // Ferramentas gratuitas da página /gratuitos. Para pôr uma nova, acrescente um item aqui.
@@ -43,5 +48,13 @@ export const ferramentas: Ferramenta[] = [
       },
     ],
     botao: { pt: "Abrir o teleprompter", en: "Open the teleprompter", de: "Teleprompter öffnen" },
+    imagem: {
+      src: printTeleprompter,
+      alt: {
+        pt: "Tela do teleprompter no celular: o roteiro em letras grandes e a linha de leitura amarela",
+        en: "The teleprompter on a phone: the script in large letters with the yellow reading line",
+        de: "Der Teleprompter auf dem Handy: das Skript in großer Schrift mit der gelben Leselinie",
+      },
+    },
   },
 ];
