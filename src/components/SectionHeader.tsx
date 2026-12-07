@@ -10,6 +10,7 @@ const SectionHeader = ({
   highlight,
   subtitle,
   center = false,
+  as: Titulo = "h2",
 }: {
   eyebrow?: string;
   title: ReactNode;
@@ -17,13 +18,15 @@ const SectionHeader = ({
   highlight?: ReactNode;
   subtitle?: ReactNode;
   center?: boolean;
+  /** "h1" quando a seção é a página inteira (ex.: /portfolio). */
+  as?: "h1" | "h2";
 }) => (
   <div
     data-reveal
     className={`mb-12 flex max-w-2xl flex-col gap-3.5 ${center ? "mx-auto items-center text-center" : ""}`}
   >
     {eyebrow && <span className="eyebrow">{`// ${eyebrow}`}</span>}
-    <h2 className="text-balance font-display text-[clamp(30px,4vw,40px)] font-bold leading-[1.1] tracking-[-0.02em]">
+    <Titulo className="text-balance font-display text-[clamp(30px,4vw,40px)] font-bold leading-[1.1] tracking-[-0.02em]">
       {title}
       {highlight && (
         <>
@@ -31,7 +34,7 @@ const SectionHeader = ({
           <span className="text-gradient-brand">{highlight}</span>
         </>
       )}
-    </h2>
+    </Titulo>
     {subtitle && <p className="text-[17px] leading-relaxed text-muted-foreground">{subtitle}</p>}
   </div>
 );

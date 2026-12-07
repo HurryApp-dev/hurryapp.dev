@@ -5,6 +5,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const posts = listarPosts().filter((p) => !p.draft);
   return [
     { url: `${SITE}/`, changeFrequency: "weekly", priority: 1.0 },
+    { url: `${SITE}/portfolio`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE}/servicos`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE}/gratuitos`, changeFrequency: "monthly", priority: 0.7 },
     { url: `${SITE}/orcamento`, changeFrequency: "monthly", priority: 0.7 },

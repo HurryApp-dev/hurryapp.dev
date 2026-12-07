@@ -56,7 +56,7 @@ const HeroSection = () => {
               {t("hero.cta")}
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
-            <Link href="/#portfolio" className="btn btn-secondary btn-lg">
+            <Link href="/portfolio" className="btn btn-secondary btn-lg">
               {t("hero.secondaryCta")}
             </Link>
           </div>

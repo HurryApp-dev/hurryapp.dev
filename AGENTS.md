@@ -2,7 +2,7 @@
 
 Este é o código do site **publicado** em `https://www.hurryapp.dev`. Next.js
 (App Router) + React + TypeScript + Tailwind, com shadcn/ui. Rotas: `/`,
-`/servicos`, `/gratuitos` (ferramentas grátis, lista em `src/data/gratuitos.ts`), `/contato`, `/blog` (com `/blog/<slug>`) e a página 404 (`app/not-found.tsx`). Textos em
+`/portfolio`, `/servicos`, `/gratuitos` (ferramentas grátis, lista em `src/data/gratuitos.ts`), `/contato`, `/blog` (com `/blog/<slug>`) e a página 404 (`app/not-found.tsx`). Textos em
 português, inglês e alemão (`src/i18n`), com troca no cliente.
 
 ## Aviso para o Samuel (apagar depois de avisado)

@@ -17,7 +17,7 @@ const hurryText = hurryTextImg.src;
 // href com âncora (/#id) funciona em qualquer página: fora da home, o Next
 // navega para "/" e rola até o elemento.
 const navItems: { labelKey: TranslationKey; href: string }[] = [
-  { labelKey: "nav.portfolio", href: "/#portfolio" },
+  { labelKey: "nav.portfolio", href: "/portfolio" },
   { labelKey: "nav.calculator", href: "/orcamento" },
   { labelKey: "nav.services", href: "/servicos" },
   { labelKey: "nav.free", href: "/gratuitos" },

@@ -161,9 +161,9 @@ const PortfolioSection = () => {
   };
 
   return (
-    <section id="portfolio" className="border-t border-border/70 py-16 md:py-24">
+    <section id="portfolio" className="pt-24 pb-16 md:pb-24">
       <div className="container mx-auto px-4">
-        <SectionHeader eyebrow={t("eyebrow.portfolio")} title={t("portfolio.title")} />
+        <SectionHeader as="h1" eyebrow={t("eyebrow.portfolio")} title={t("portfolio.title")} />
 
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-[340px_1fr]">
           {/* Lista de projetos (esquerda): cada item é um botão. */}
