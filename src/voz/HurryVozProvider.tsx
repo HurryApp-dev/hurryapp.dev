@@ -75,7 +75,7 @@ export const useHurryVoz = () => {
 
 const SECOES: Record<string, { rota: string; ancora?: string }> = {
   servicos: { rota: "/", ancora: "services" },
-  portfolio: { rota: "/", ancora: "portfolio" },
+  portfolio: { rota: "/portfolio" },
   depoimentos: { rota: "/", ancora: "depoimentos" },
   reuniao: { rota: "/contato" },
   contato: { rota: "/contato" },
