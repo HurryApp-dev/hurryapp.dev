@@ -6,25 +6,32 @@
 <title>Teleprompter grátis · HurryApp</title>
 <meta name="description" content="Teleprompter grátis no navegador: cole o roteiro, ajuste a velocidade e grave olhando para a câmera. Funciona no celular, sem instalar nada.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: calma de estúdio, sem enfeite; quem lê está nervosa e precisa de clareza
    IDEA: o vidro do teleprompter de TV, texto claro sobre preto, com a linha de leitura marcada
-   PICTURE: o próprio palco de leitura, mostrado já em uso no editor
-   COLOUR and TYPE: noite fixa, preto #0e0e0f, texto marfim #f4efe4, acento coral #ff5a36; Atkinson Hyperlegible
+   COLOUR and TYPE: Design System HurryApp v2 (fundo azul-noite; acento amarelo #FAC00E, a ponta clara do degradê da marca,
+   Inter, Space Grotesk nos títulos). Gravar fica coral (--rec): é o botão de gravação.
+   No palco, o texto lido continua em Atkinson Hyperlegible, a fonte mais legível.
    LAYOUT: editor numa coluna calma; palco em tela cheia com controles embaixo que somem ao rolar */
-:root{color-scheme:dark;--bg:#0e0e0f;--panel:#18181a;--line:#2b2b2e;--ink:#f4efe4;--mute:#a8a49b;--acc:#ff5a36}
+:root{color-scheme:dark;--bg:hsl(222 47% 6%);--panel:hsl(222 47% 7%);--line:hsl(222 30% 20%);--ink:hsl(210 40% 96%);--mute:hsl(215 20% 62%);
+  --yellow:hsl(45 96% 52%);--yellow-hover:hsl(45 96% 60%);--on-yellow:hsl(222 47% 8%);--sec:hsl(222 40% 14%);--sec-line:hsl(222 30% 22%);
+  --rec:#ff5a36;--acc:var(--yellow);--ease:cubic-bezier(.16,1,.3,1)}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 button,input,textarea,select{font:inherit;color:inherit}
 button{cursor:pointer}
-:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
+::selection{background:hsl(45 96% 52% / .35)}
 #editor{max-width:760px;margin:0 auto;padding:clamp(20px,4vw,48px) max(5vw,16px) 48px}
-h1{font-size:clamp(32px,6vw,46px);line-height:1.05;margin:0 0 6px;text-wrap:balance}
+.eyebrow{display:block;margin:0 0 10px;font:500 12px/1.4 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--yellow)}
+h1{font-family:"Space Grotesk",Inter,sans-serif;font-size:clamp(32px,6vw,46px);line-height:1.05;letter-spacing:-.02em;margin:0 0 8px;text-wrap:balance}
 .lead{color:var(--mute);margin:0 0 22px}
-label.t{display:block;font-weight:700;margin:0 0 8px}
-textarea{width:100%;min-height:42vh;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;font-size:17px;line-height:1.6;resize:vertical}
+label.t{display:block;font-weight:600;margin:0 0 8px}
+textarea{width:100%;min-height:42vh;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;font-size:17px;line-height:1.6;resize:vertical;transition:border-color .15s,box-shadow .15s}
+textarea:hover{border-color:hsl(222 30% 28%)}
+textarea:focus{outline:none;border-color:var(--yellow);box-shadow:0 0 0 3px hsl(45 96% 52% / .2)}
 .meta{display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--mute);font-size:14px;margin:8px 0 22px}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 22px;margin-bottom:26px}
 .f span{display:flex;justify-content:space-between;font-size:15px;margin-bottom:6px}
@@ -32,7 +39,11 @@ textarea{width:100%;min-height:42vh;background:var(--panel);border:1px solid var
 input[type=range]{width:100%;accent-color:var(--acc);height:44px}
 .chk{display:flex;align-items:center;gap:10px;min-height:44px;font-size:15px}
 .chk input{width:22px;height:22px;accent-color:var(--acc)}
-.go{width:100%;min-height:58px;border:0;border-radius:14px;background:var(--acc);color:#1a0b06;font-size:20px;font-weight:700}
+.go{width:100%;min-height:56px;border:0;border-radius:12px;background:var(--yellow);color:var(--on-yellow);font-size:18px;font-weight:600;
+  box-shadow:inset 0 1px 0 hsl(0 0% 100% / .18),0 0 0 1px hsl(45 96% 52% / .5),0 6px 20px -6px hsl(45 96% 52% / .55);
+  transition:transform .2s var(--ease),box-shadow .2s,background-color .15s}
+.go:hover{transform:translateY(-1px);background:var(--yellow-hover);box-shadow:inset 0 1px 0 hsl(0 0% 100% / .22),0 0 0 1px hsl(45 96% 52% / .8),0 10px 32px -6px hsl(45 96% 52% / .75)}
+.go:active{transform:translateY(1px) scale(.98);transition-duration:.1s}
 .tips{margin-top:28px;border-top:1px solid var(--line);padding-top:18px;color:var(--mute);font-size:15px}
 .tips h2{font-size:18px;color:var(--ink);margin:0 0 8px}
 .tips li{margin-bottom:6px}
@@ -41,20 +52,24 @@ input[type=range]{width:100%;accent-color:var(--acc);height:44px}
 #stage.on{display:block}
 #scroller{position:absolute;inset:0;overflow-y:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 #scroller::-webkit-scrollbar{display:none}
-#txt{margin:0 auto;white-space:pre-wrap;font-weight:700;line-height:1.35;color:var(--ink);overflow-wrap:anywhere}
+#txt{margin:0 auto;white-space:pre-wrap;font-family:"Atkinson Hyperlegible",Inter,sans-serif;font-weight:700;line-height:1.35;color:var(--ink);overflow-wrap:anywhere}
 #txt.mir{transform:scaleX(-1)}
-#guide{position:absolute;left:0;right:0;height:0;border-top:2px solid rgba(255,90,54,.55);pointer-events:none}
-#guide::before{content:"";position:absolute;left:6px;top:-9px;border:8px solid transparent;border-left:12px solid var(--acc)}
+#guide{position:absolute;left:0;right:0;height:0;border-top:2px solid hsl(45 96% 52% / .6);pointer-events:none}
+#guide::before{content:"";position:absolute;left:6px;top:-9px;border:8px solid transparent;border-left:12px solid var(--yellow)}
 #fadeTop{position:absolute;left:0;right:0;top:0;height:14%;background:linear-gradient(#000,transparent);pointer-events:none}
 #bar{position:absolute;left:0;right:0;bottom:0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:12px 12px max(12px,env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(0,0,0,.92) 35%);transition:opacity .3s}
 #stage.run #bar{opacity:0}
 #stage.run.show #bar{opacity:1}
-#bar button{min-height:48px;min-width:48px;padding:0 16px;border-radius:12px;border:1px solid #3a3a3e;background:#1c1c1f;font-size:16px}
-#bar .play{background:var(--acc);border-color:var(--acc);color:#1a0b06;font-weight:700;min-width:120px}
+#bar button{min-height:48px;min-width:48px;padding:0 16px;border-radius:12px;border:1px solid var(--sec-line);background:var(--sec);font-size:16px;font-weight:600;transition:transform .2s var(--ease),border-color .15s,box-shadow .2s,background-color .15s}
+#bar button:hover{transform:translateY(-1px);border-color:hsl(45 96% 52% / .55);box-shadow:0 8px 24px -10px hsl(45 96% 52% / .5)}
+#bar button:active{transform:translateY(1px) scale(.97);transition-duration:.1s}
+#bar .play{background:var(--yellow);border-color:var(--yellow);color:var(--on-yellow);min-width:120px}
 #spd{align-self:center;color:var(--mute);font-size:15px;min-width:92px;text-align:center;font-variant-numeric:tabular-nums}
-#count{position:absolute;inset:0;display:none;place-items:center;font-size:clamp(90px,30vw,220px);font-weight:700;color:var(--acc);background:rgba(0,0,0,.6)}
+#count{position:absolute;inset:0;display:none;place-items:center;font-size:clamp(90px,30vw,220px);font-weight:700;color:var(--yellow);background:rgba(0,0,0,.6)}
 #count.on{display:grid}
-.go2{width:100%;min-height:58px;margin-top:12px;border:2px solid var(--acc);border-radius:14px;background:transparent;color:var(--ink);font-size:19px;font-weight:700}
+.go2{width:100%;min-height:56px;margin-top:12px;border:2px solid var(--rec);border-radius:12px;background:transparent;color:var(--ink);font-size:18px;font-weight:600;transition:transform .2s var(--ease),box-shadow .2s,background-color .15s}
+.go2:hover{transform:translateY(-1px);background:rgba(255,90,54,.08);box-shadow:0 8px 28px -8px rgba(255,90,54,.6)}
+.go2:active{transform:translateY(1px) scale(.98);transition-duration:.1s}
 .go2 i{display:inline-block;width:14px;height:14px;border-radius:50%;background:#ff2d2d;margin-right:10px;vertical-align:1px}
 #recErr{display:none;margin:12px 0 0;padding:12px 14px;border-radius:12px;background:#3a1610;border:1px solid #7a2a1a;font-size:15px}
 #recErr.on{display:block}
@@ -72,20 +87,25 @@ input[type=range]{width:100%;accent-color:var(--acc);height:44px}
 #bRec,#stage.cam #bFull{display:none}
 #stage.cam #bRec{display:inline-block}
 #stage.cam:not(.recording) #bPlay,#stage.recording #bEdit,#stage.recording #bTop{display:none}
-#done{position:absolute;inset:0;display:none;flex-direction:column;gap:14px;padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom));background:#0e0e0f;z-index:2;overflow-y:auto}
+#done{position:absolute;inset:0;display:none;flex-direction:column;gap:14px;padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom));background:var(--bg);z-index:2;overflow-y:auto}
 #done.on{display:flex}
 #done h2{margin:0;font-size:24px}
 #out{width:100%;max-height:55vh;background:#000;border-radius:12px}
 #done .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-#done button,#done a{display:flex;align-items:center;justify-content:center;min-height:52px;padding:0 12px;border-radius:12px;border:1px solid #3a3a3e;background:#1c1c1f;color:var(--ink);font-size:16px;text-decoration:none;text-align:center}
-#done .main{grid-column:1/-1;background:var(--acc);border-color:var(--acc);color:#1a0b06;font-weight:700;font-size:18px}
+#done button,#done a{display:flex;align-items:center;justify-content:center;min-height:52px;padding:0 12px;border-radius:12px;border:1px solid var(--sec-line);background:var(--sec);color:var(--ink);font-size:16px;font-weight:600;text-decoration:none;text-align:center;transition:transform .2s var(--ease),border-color .15s,box-shadow .2s}
+#done button:hover,#done a:hover{transform:translateY(-1px);border-color:hsl(45 96% 52% / .55);box-shadow:0 8px 24px -10px hsl(45 96% 52% / .5)}
+#done button:active,#done a:active{transform:translateY(1px) scale(.98);transition-duration:.1s}
+#done .main{grid-column:1/-1;background:var(--yellow);border-color:var(--yellow);color:var(--on-yellow);font-size:18px}
 @media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}#bar .hide-s{display:none}}
 @media(prefers-reduced-motion:reduce){#recTag::before{animation:none}}
 @media(prefers-reduced-motion:reduce){#bar{transition:none}}
+@media(prefers-reduced-motion:reduce){.go,.go2,#bar button,#done button,#done a{transition:none;transform:none!important}}
+#done h2{font-family:"Space Grotesk",Inter,sans-serif}
 </style>
 </head>
 <body>
 <main id="editor">
+  <span class="eyebrow">// Presente da HurryApp</span>
   <h1>Teleprompter</h1>
   <p class="lead">Cole o roteiro, ajuste a velocidade e grave com a câmera do próprio celular. O texto sobe sozinho por cima da imagem; toque na tela para pausar.</p>
 
@@ -102,7 +122,7 @@ Quando terminar, é só parar a gravação no celular.</textarea>
   <div class="meta"><span id="words">0 palavras</span><span id="dur">≈ 0 s de fala</span><span class="small">O texto fica salvo neste aparelho.</span></div>
 
   <div class="grid">
-    <div class="f"><span>Velocidade <b id="vSpeed"></b></span><input id="speed" type="range" min="1" max="20" step="1" value="6"></div>
+    <div class="f"><span>Velocidade <b id="vSpeed"></b></span><input id="speed" type="range" min="1" max="20" step="1" value="14"></div>
     <div class="f"><span>Tamanho da letra <b id="vSize"></b></span><input id="size" type="range" min="28" max="96" step="2" value="48"></div>
     <div class="f"><span>Largura do texto <b id="vWidth"></b></span><input id="width" type="range" min="50" max="100" step="5" value="90"></div>
     <div class="f"><span>Linha de leitura <b id="vPos"></b></span><input id="pos" type="range" min="10" max="50" step="5" value="25"></div>
