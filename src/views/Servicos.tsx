@@ -7,6 +7,7 @@ import {
   CalendarClock,
   ChevronDown,
   ClipboardCheck,
+  ExternalLink,
   FileText,
   LifeBuoy,
   Plug,
@@ -18,6 +19,7 @@ import Footer from "@/components/Footer";
 import { useLanguage } from "@/i18n/LanguageContext";
 import { products, servicesPage, type ProductDetailIcon } from "@/data/servicos";
 import portfolioAutomacaoLogo from "@/assets/portfolio-automacao-logo.png";
+import portfolioAtendeaiLogo from "@/assets/portfolio-atendeai-logo.png";
 
 const detailIcons: Record<ProductDetailIcon, LucideIcon> = {
   description: FileText,
@@ -30,10 +32,11 @@ const detailIcons: Record<ProductDetailIcon, LucideIcon> = {
 
 const productImages: Record<string, string> = {
   "automacao-comercial": portfolioAutomacaoLogo.src,
+  atendeai: portfolioAtendeaiLogo.src,
 };
 
 const Servicos = () => {
-  const { language } = useLanguage();
+  const { language, t } = useLanguage();
   const router = useRouter();
   const [openDetail, setOpenDetail] = useState<string | null>(null);
 
@@ -158,13 +161,26 @@ const Servicos = () => {
                 )}
 
                 <div className="mt-8">
-                  <button
-                    type="button"
-                    onClick={goToContact}
-                    className="btn btn-primary"
-                  >
-                    {servicesPage.cta[language]}
-                  </button>
+                  {product.cta ? (
+                    <a
+                      href={product.cta.href}
+                      target="_blank"
+                      rel="noopener"
+                      className="btn btn-primary"
+                    >
+                      {product.cta.label[language]}
+                      <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                      <span className="sr-only">{t("free.newTab")}</span>
+                    </a>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={goToContact}
+                      className="btn btn-primary"
+                    >
+                      {servicesPage.cta[language]}
+                    </button>
+                  )}
                 </div>
               </article>
             ))}
