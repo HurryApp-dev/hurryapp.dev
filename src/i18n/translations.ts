@@ -9,10 +9,10 @@ export const translations = {
   "nav.meeting": { pt: "Reunião", en: "Meeting", de: "Besprechung" },
   "nav.contact": { pt: "Contato", en: "Contact", de: "Kontakt" },
   "nav.blog": { pt: "Blog", en: "Blog", de: "Blog" },
-  "nav.free": { pt: "Gratuitos", en: "Free", de: "Kostenlos" },
+  "nav.free": { pt: "Ferramentas Grátis", en: "Free Tools", de: "Kostenlose Tools" },
 
   // Página /gratuitos
-  "free.eyebrow": { pt: "Gratuitos", en: "Free", de: "Kostenlos" },
+  "free.eyebrow": { pt: "Ferramentas Grátis", en: "Free Tools", de: "Kostenlose Tools" },
   "free.title": { pt: "Presentes da HurryApp", en: "Gifts from HurryApp", de: "Geschenke von HurryApp" },
   "free.titleHighlight": { pt: "para você", en: "for you", de: "für Sie" },
   "free.subtitle": {
