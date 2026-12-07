@@ -9,6 +9,19 @@ export const translations = {
   "nav.meeting": { pt: "Reunião", en: "Meeting", de: "Besprechung" },
   "nav.contact": { pt: "Contato", en: "Contact", de: "Kontakt" },
   "nav.blog": { pt: "Blog", en: "Blog", de: "Blog" },
+  "nav.free": { pt: "Gratuitos", en: "Free", de: "Kostenlos" },
+
+  // Página /gratuitos
+  "free.eyebrow": { pt: "Gratuitos", en: "Free", de: "Kostenlos" },
+  "free.title": { pt: "Presentes da HurryApp", en: "Gifts from HurryApp", de: "Geschenke von HurryApp" },
+  "free.titleHighlight": { pt: "para você", en: "for you", de: "für Sie" },
+  "free.subtitle": {
+    pt: "Ferramentas gratuitas que criamos para facilitar o seu dia a dia. Sem cadastro e sem pagar nada.",
+    en: "Free tools we built to make your day easier. No sign-up and nothing to pay.",
+    de: "Kostenlose Tools, die wir gebaut haben, um Ihren Alltag zu erleichtern. Ohne Anmeldung und ohne Kosten.",
+  },
+  "free.badge": { pt: "Presente da HurryApp · Grátis", en: "A gift from HurryApp · Free", de: "Geschenk von HurryApp · Kostenlos" },
+  "free.newTab": { pt: "(abre em outra aba)", en: "(opens in a new tab)", de: "(öffnet in neuem Tab)" },
 
   // Blog (os posts em si são só em pt-BR)
   "blog.title": { pt: "Blog", en: "Blog", de: "Blog" },

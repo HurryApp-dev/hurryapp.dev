@@ -20,6 +20,7 @@ const navItems: { labelKey: TranslationKey; href: string }[] = [
   { labelKey: "nav.portfolio", href: "/#portfolio" },
   { labelKey: "nav.calculator", href: "/orcamento" },
   { labelKey: "nav.services", href: "/servicos" },
+  { labelKey: "nav.free", href: "/gratuitos" },
   { labelKey: "nav.contact", href: "/contato" },
 ];
 const blogItem: { labelKey: TranslationKey; href: string } = { labelKey: "nav.blog", href: "/blog" };
@@ -30,7 +31,8 @@ const Navbar = () => {
   const pathname = usePathname();
   // "Blog" só entra no menu quando há ao menos um post visível.
   const temBlog = useTemBlog();
-  const items = temBlog ? [...navItems.slice(0, 3), blogItem, navItems[3]] : navItems;
+  // "Blog" entra logo antes de "Contato", o último item.
+  const items = temBlog ? [...navItems.slice(0, -1), blogItem, navItems[navItems.length - 1]] : navItems;
 
   // Na home, a rolagem suave é feita aqui; em outras páginas o Link navega.
   const handleClick = (e: React.MouseEvent, href: string) => {
@@ -75,7 +77,7 @@ const Navbar = () => {
 
         <div className="ml-auto flex items-center gap-2">
           <LanguageSwitcher />
-          <Link href="/contato" className="btn btn-primary hidden h-10 px-4 text-sm md:inline-flex">
+          <Link href="/contato" className="btn btn-primary hidden h-10 px-4 text-sm lg:inline-flex">
             {t("hero.cta")}
           </Link>
           <button
