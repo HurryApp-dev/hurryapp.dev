@@ -22,6 +22,10 @@ de 28/11, e a 16.4.6 nunca chegou a ser buildada lá. O hp19 também caiu em
 de 7,8 GB. O Next foi para 16.4.6 em 30/11 junto com o conserto do microfone da
 Hurry no Android.
 
+Também leia `docs/pesquisa-integracao-sap-pipefy.md`: pesquisa da Erica sobre
+integrar SAP, RDO Web e Pipefy para um cliente em prospecção (anônimo, porque
+o repositório é público). Peça à Erica para atualizar ou apagar depois.
+
 O que mudou no site:
 
 - Tokens novos em `src/index.css` e `tailwind.config.ts`: `primary-strong`
