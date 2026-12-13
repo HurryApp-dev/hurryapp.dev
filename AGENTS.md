@@ -26,6 +26,9 @@ Também leia `docs/pesquisa-integracao-sap-pipefy.md`: pesquisa da Erica sobre
 integrar SAP, RDO Web e Pipefy para um cliente em prospecção (anônimo, porque
 o repositório é público). Peça à Erica para atualizar ou apagar depois.
 
+A Erica criou uma conta no SAP (api.sap.com) em nome da HurryApp. Se você
+precisar abrir lá, pode usar essa conta.
+
 O que mudou no site:
 
 - Tokens novos em `src/index.css` e `tailwind.config.ts`: `primary-strong`
