@@ -17,7 +17,7 @@ const MeetingSection = () => {
 
   // A agente de voz preenche os campos; a pessoa confere e envia.
   // Ajuste de estado durante a renderização (padrão do React para reagir a uma mudança de valor).
-  const [rascunhoVisto, setRascunhoVisto] = useState(rascunhoReuniao);
+  const [rascunhoVisto, setRascunhoVisto] = useState<typeof rascunhoReuniao>(null);
   if (rascunhoReuniao !== rascunhoVisto) {
     setRascunhoVisto(rascunhoReuniao);
     if (rascunhoReuniao) {

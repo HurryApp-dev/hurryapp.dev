@@ -1,5 +1,6 @@
 import nodemailer from "nodemailer";
 import { origemPermitida, validarContato } from "@/lib/contato";
+import { ipDe, podeEnviar } from "@/lib/limiteContato";
 
 export const runtime = "nodejs";
 
@@ -7,6 +8,7 @@ const resposta = (status: number, ok: boolean) => Response.json({ ok }, { status
 
 export async function POST(request: Request) {
   if (!origemPermitida(request.headers.get("origin"))) return resposta(403, false);
+  if (!podeEnviar(ipDe(request.headers))) return resposta(429, false);
 
   let corpo: unknown;
   try {
