@@ -8,6 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE}/portfolio`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE}/servicos`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE}/gratuitos`, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${SITE}/teleprompter`, changeFrequency: "monthly", priority: 0.7 },
     { url: `${SITE}/orcamento`, changeFrequency: "monthly", priority: 0.7 },
     { url: `${SITE}/contato`, changeFrequency: "monthly", priority: 0.6 },
     // /blog só existe (e só entra no sitemap) com ao menos um post publicado.
