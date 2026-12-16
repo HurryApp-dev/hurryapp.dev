@@ -58,9 +58,9 @@ export const translations = {
   "voz.ouvindo": { pt: "Ouvindo…", en: "Listening…", de: "Hört zu…" },
   "voz.falando": { pt: "Hurry está falando…", en: "Hurry is speaking…", de: "Hurry spricht…" },
   "voz.nota": {
-    pt: "Usa o microfone. Conversa de até 3 minutos.",
-    en: "Uses your microphone. Conversations last up to 3 minutes.",
-    de: "Nutzt das Mikrofon. Gespräche dauern bis zu 3 Minuten.",
+    pt: "Usa o microfone. A voz passa pela ElevenLabs, que faz a conversa. Até 3 minutos.",
+    en: "Uses your microphone. Your voice goes through ElevenLabs, which runs the conversation. Up to 3 minutes.",
+    de: "Nutzt das Mikrofon. Ihre Stimme läuft über ElevenLabs, das das Gespräch führt. Bis zu 3 Minuten.",
   },
   "voz.esgotado": {
     pt: "A Hurry já conversou bastante por hoje. Volte amanhã para testar ou fale direto com a equipe.",
@@ -82,9 +82,9 @@ export const translations = {
   "voz.dado.tituloConferir": { pt: "Confira o que a Hurry anotou", en: "Check what Hurry wrote down", de: "Prüfen Sie, was Hurry notiert hat" },
   "voz.dado.tituloDigitar": { pt: "Digite para a Hurry", en: "Type it for Hurry", de: "Für Hurry eintippen" },
   "voz.dado.descricao": {
-    pt: "Corrija se precisar e confirme. Enquanto esta janela estiver aberta, a Hurry espera em silêncio.",
-    en: "Fix it if needed and confirm. While this window is open, Hurry waits quietly.",
-    de: "Korrigieren Sie bei Bedarf und bestätigen Sie. Solange dieses Fenster offen ist, wartet Hurry still.",
+    pt: "Corrija se precisar e confirme. Enquanto esta janela estiver aberta, a Hurry espera em silêncio. A conversa passa pela ElevenLabs.",
+    en: "Fix it if needed and confirm. While this window is open, Hurry waits quietly. The conversation goes through ElevenLabs.",
+    de: "Korrigieren Sie bei Bedarf und bestätigen Sie. Solange dieses Fenster offen ist, wartet Hurry still. Das Gespräch läuft über ElevenLabs.",
   },
   "voz.dado.nome": { pt: "Seu nome", en: "Your name", de: "Ihr Name" },
   "voz.dado.email": { pt: "Seu e-mail", en: "Your email", de: "Ihre E-Mail" },

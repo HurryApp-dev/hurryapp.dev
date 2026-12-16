@@ -60,7 +60,7 @@ export function validarContato(corpo: unknown): ResultadoValidacao {
   return { tipo: "ok", dados: { name, email, whatsapp, message, origem } };
 }
 
-const HOSTS_PERMITIDOS = ["hurryapp.dev", "www.hurryapp.dev", "localhost"];
+const HOSTS_PERMITIDOS = ["hurryapp.dev", "www.hurryapp.dev"];
 
 // Hosts a mais vindos do servidor (CONTATO_HOSTS_EXTRA, separados por vírgula),
 // para testar o site num endereço provisório antes da troca de DNS.
@@ -71,10 +71,14 @@ const hostsExtra = () =>
     .filter(Boolean);
 
 // Aceita só requisições vindas do próprio site (cabeçalho Origin).
+// Em produção: só https, sem porta fora da padrão. Fora de produção, aceita também localhost em qualquer porta.
 export function origemPermitida(origin: string | null, extras: string[] = hostsExtra()): boolean {
   if (!origin) return false;
   try {
-    const host = new URL(origin).hostname;
+    const url = new URL(origin);
+    const host = url.hostname;
+    if (process.env.NODE_ENV !== "production" && host === "localhost") return true;
+    if (url.protocol !== "https:" || url.port !== "") return false;
     return HOSTS_PERMITIDOS.includes(host) || extras.includes(host);
   } catch {
     return false;
