@@ -3,8 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Teleprompter grátis · HurryApp</title>
-<meta name="description" content="Teleprompter grátis no navegador: cole o roteiro, ajuste a velocidade e grave olhando para a câmera. Funciona no celular, sem instalar nada.">
+<title>Teleprompter grátis online: grave lendo o texto na tela do celular · HurryApp</title>
+<meta name="description" content="Teleprompter grátis online, sem cadastro e sem instalar nada: cole o roteiro, ajuste a velocidade e grave com a câmera do celular lendo o texto na tela.">
+<link rel="canonical" href="https://www.hurryapp.dev/teleprompter">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.hurryapp.dev/teleprompter">
+<meta property="og:title" content="Teleprompter grátis online: grave lendo o texto na tela do celular · HurryApp">
+<meta property="og:description" content="Teleprompter grátis online, sem cadastro e sem instalar nada: cole o roteiro, ajuste a velocidade e grave com a câmera do celular lendo o texto na tela.">
+<meta property="og:image" content="https://www.hurryapp.dev/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
 <style>
@@ -47,6 +53,8 @@ input[type=range]{width:100%;accent-color:var(--acc);height:44px}
 .tips{margin-top:28px;border-top:1px solid var(--line);padding-top:18px;color:var(--mute);font-size:15px}
 .tips h2{font-size:18px;color:var(--ink);margin:0 0 8px}
 .tips li{margin-bottom:6px}
+.tips h3{font-size:15px;color:var(--ink);margin:14px 0 4px}
+.tips p{margin:0 0 6px}
 .small{font-size:13px;color:var(--mute)}
 #stage{position:fixed;inset:0;background:#000;display:none;z-index:5}
 #stage.on{display:block}
@@ -102,12 +110,13 @@ input[type=range]{width:100%;accent-color:var(--acc);height:44px}
 @media(prefers-reduced-motion:reduce){.go,.go2,#bar button,#done button,#done a{transition:none;transform:none!important}}
 #done h2{font-family:"Space Grotesk",Inter,sans-serif}
 </style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://www.hurryapp.dev/teleprompter#app", "name": "Teleprompter grátis da HurryApp", "url": "https://www.hurryapp.dev/teleprompter", "description": "Teleprompter grátis online, sem cadastro e sem instalar nada: cole o roteiro, ajuste a velocidade e grave com a câmera do celular lendo o texto na tela.", "applicationCategory": "MultimediaApplication", "operatingSystem": "Qualquer sistema com navegador (Android, iPhone, computador)", "browserRequirements": "Navegador com acesso à câmera e ao microfone", "inLanguage": "pt-BR", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "BRL"}, "publisher": {"@type": "Organization", "name": "HurryApp", "url": "https://www.hurryapp.dev/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "O teleprompter da HurryApp é grátis?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. É uma ferramenta grátis da HurryApp: não tem cadastro, não pede cartão e não precisa instalar nada. Você abre a página e usa."}}, {"@type": "Question", "name": "Como gravar lendo o texto na tela do celular?", "acceptedAnswer": {"@type": "Answer", "text": "Cole o roteiro, ajuste a velocidade e o tamanho da letra e toque em \"Gravar vídeo com a câmera do celular\". Permita câmera e microfone, apoie o celular em pé e toque no botão vermelho. A câmera da frente grava enquanto o texto sobe por cima da imagem."}}, {"@type": "Question", "name": "Preciso instalar algum aplicativo?", "acceptedAnswer": {"@type": "Answer", "text": "Não. Ele funciona no navegador: Chrome no Android ou Safari no iPhone. Também dá para usar no tablet e no computador."}}, {"@type": "Question", "name": "Dá para pausar o texto durante a gravação?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. Toque na tela para pausar o texto; a gravação continua e a pausa se corta depois. No computador, a barra de espaço pausa e continua, e as setas para cima e para baixo mudam a velocidade."}}, {"@type": "Question", "name": "O meu roteiro e o meu vídeo ficam salvos em algum servidor?", "acceptedAnswer": {"@type": "Answer", "text": "Não. O roteiro fica salvo só neste aparelho, e o vídeo gravado fica só no celular até você salvar. Salve o vídeo antes de sair da página, porque ele some se a página fechar."}}]}]}</script>
 </head>
 <body>
 <main id="editor">
   <span class="eyebrow">// Presente da HurryApp</span>
-  <h1>Teleprompter</h1>
-  <p class="lead">Cole o roteiro, ajuste a velocidade e grave com a câmera do próprio celular. O texto sobe sozinho por cima da imagem; toque na tela para pausar.</p>
+  <h1>Teleprompter grátis online</h1>
+  <p class="lead">Cole o roteiro, ajuste a velocidade e grave lendo o texto na tela do celular, com a câmera do próprio aparelho. É grátis, sem cadastro e sem instalar nada. O texto sobe sozinho por cima da imagem; toque na tela para pausar.</p>
 
   <label class="t" for="src">Roteiro</label>
   <textarea id="src" spellcheck="false">Oi, tudo bem? Hoje eu quero te mostrar uma coisa rápida.
@@ -145,6 +154,19 @@ Quando terminar, é só parar a gravação no celular.</textarea>
       <li>Se a tela apagar no meio, aumente o tempo de tela ligada nas configurações do aparelho.</li>
       <li>Teclado: espaço pausa e continua, setas ↑ ↓ mudam a velocidade, Esc volta para o roteiro.</li>
     </ul>
+  </section>
+  <section class="tips" id="perguntas">
+    <h2>Perguntas frequentes</h2>
+    <h3>O teleprompter da HurryApp é grátis?</h3>
+    <p>Sim. É uma ferramenta grátis da HurryApp: não tem cadastro, não pede cartão e não precisa instalar nada. Você abre a página e usa.</p>
+    <h3>Como gravar lendo o texto na tela do celular?</h3>
+    <p>Cole o roteiro, ajuste a velocidade e o tamanho da letra e toque em "Gravar vídeo com a câmera do celular". Permita câmera e microfone, apoie o celular em pé e toque no botão vermelho. A câmera da frente grava enquanto o texto sobe por cima da imagem.</p>
+    <h3>Preciso instalar algum aplicativo?</h3>
+    <p>Não. Ele funciona no navegador: Chrome no Android ou Safari no iPhone. Também dá para usar no tablet e no computador.</p>
+    <h3>Dá para pausar o texto durante a gravação?</h3>
+    <p>Sim. Toque na tela para pausar o texto; a gravação continua e a pausa se corta depois. No computador, a barra de espaço pausa e continua, e as setas para cima e para baixo mudam a velocidade.</p>
+    <h3>O meu roteiro e o meu vídeo ficam salvos em algum servidor?</h3>
+    <p>Não. O roteiro fica salvo só neste aparelho, e o vídeo gravado fica só no celular até você salvar. Salve o vídeo antes de sair da página, porque ele some se a página fechar.</p>
   </section>
   <p class="small" style="margin-top:28px">Ferramenta grátis da <a href="https://www.hurryapp.dev/" style="color:var(--ink)">HurryApp</a>. Nada é enviado: o roteiro fica só neste aparelho.</p>
 </main>
